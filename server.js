@@ -1747,6 +1747,18 @@ app.post("/api/auth/send-otp", otpLimiter, async (req, res) => {
             });
         }
         const ttlMin = Math.max(1, Math.round(otpService.OTP_TTL_MS / 60000));
+        const otpTestMode =
+            String(process.env.OTP_TEST_MODE || "").trim().toLowerCase() === "true";
+
+        if (otpTestMode) {
+            console.log(`[otp] TEST MODE - SMS gateway bypassed for ${otpService.maskMobile(mobile)}`);
+            return res.json({
+                success: true,
+                message: "Test OTP ready.",
+                testMode: true
+            });
+        }
+
         const smsText = `${APP_NAME} verification code: ${issued.otp}\nValid for ${ttlMin} minutes.\nDo not share this code.`;
         const smsResult = await smsGateway.sendSms({ to: "+91" + mobile, message: smsText });
         if (!smsResult.success) {
