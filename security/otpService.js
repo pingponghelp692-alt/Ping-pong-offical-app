@@ -55,6 +55,8 @@ function initOtpService({ DATA_FOLDER, safeRead, safeWrite } = {}) {
     const OTP_LENGTH = envInt("OTP_LENGTH", 6);
     const OTP_TTL_MS = envInt("OTP_TTL_SECONDS", 300) * 1000;
     const OTP_MAX_ATTEMPTS = envInt("OTP_MAX_ATTEMPTS", 5);
+    const OTP_TEST_MODE = String(process.env.OTP_TEST_MODE || "").trim().toLowerCase() === "true";
+    const OTP_TEST_CODE = String(process.env.OTP_TEST_CODE || "").trim();
     const RESEND_COOLDOWN_MS = envInt("OTP_RESEND_COOLDOWN_SECONDS", 60) * 1000;
 
     // mobile -> { hash, salt, expiresAt, attempts, createdAt, requestId }
