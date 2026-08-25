@@ -1,0 +1,21 @@
+[
+  {
+    "id": "56971233f578a831",
+    "timestamp": "2026-08-25T08:58:43.908Z",
+    "adminId": "owner-dc8b6c2c8516",
+    "adminUsername": "admin",
+    "role": "owner",
+    "countryId": null,
+    "ip": "::1",
+    "userAgent": "Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Mobile Safari/537.36",
+    "action": "login",
+    "module": "auth",
+    "targetType": "adminAccount",
+    "targetId": "owner-dc8b6c2c8516",
+    "before": null,
+    "after": null,
+    "result": "success",
+    "failureReason": null,
+    "meta": null
+  }
+]

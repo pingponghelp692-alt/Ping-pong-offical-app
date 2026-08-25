@@ -1,0 +1,17 @@
+[
+  {
+    "id": "owner-dc8b6c2c8516",
+    "username": "admin",
+    "passwordHash": "129ceec54047a8cd13a5a26eb5360e672fd3f29326205f2f57f1a6be77d7442ac5cc2503cbb8fe96304ede2a71b98fb26a6e49e4e2a7c0b210f799522214e84c",
+    "salt": "f9ccbf5c04de026d6e5f5a4cec0ee354",
+    "fullName": "Owner",
+    "role": "owner",
+    "countryId": null,
+    "assignedRoomIds": [],
+    "permissions": [],
+    "status": "active",
+    "createdBy": null,
+    "createdAt": "2026-08-25T08:56:05.477Z",
+    "lastLoginAt": "2026-08-25T08:58:43.903Z"
+  }
+]

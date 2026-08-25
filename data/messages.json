@@ -1,0 +1,26 @@
+{
+  "59903321_pingpong_ai_help": [
+    {
+      "from": "pingpong_ai_help",
+      "to": "59903321",
+      "message": "👋 Welcome to PingPong!\nI am PingPong AI. I am ready to help you 24/7.\nI can help with Account, Wallet, Gift, Diamond, Coin, Room, PK Battle, Recharge, Report, and technical issues.\nHow can I help you today?",
+      "time": "2026-08-25T08:58:06.152Z",
+      "ai": true
+    },
+    {
+      "id": "c3c89862-4d6f-4c6e-a6f4-5f0439b2d5cc",
+      "from": "59903321",
+      "to": "pingpong_ai_help",
+      "message": "Jj",
+      "time": "2026-08-25T08:58:08.213Z"
+    },
+    {
+      "id": "8801d663-5b93-4c05-bfe1-e40b55f15b13",
+      "from": "pingpong_ai_help",
+      "to": "59903321",
+      "message": "Sorry, I cannot respond right now. Please try again in a moment, or report directly to the admin.",
+      "time": "2026-08-25T08:58:08.269Z",
+      "ai": true
+    }
+  ]
+}
