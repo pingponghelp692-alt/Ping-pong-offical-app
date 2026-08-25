@@ -137,7 +137,7 @@ function initOtpService({ DATA_FOLDER, safeRead, safeWrite } = {}) {
         const cooldown = checkResendCooldown(mobile);
         if (!cooldown.ok) return { error: cooldown };
 
-        const otp = generateNumericOtp(OTP_LENGTH);
+        const otp = OTP_TEST_MODE ? OTP_TEST_CODE : generateNumericOtp(OTP_LENGTH);
         const salt = crypto.randomBytes(16).toString("hex");
         const requestId = crypto.randomBytes(12).toString("hex");
         store[mobile] = {
