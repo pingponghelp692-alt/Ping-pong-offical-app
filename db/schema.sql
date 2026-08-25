@@ -46,9 +46,9 @@ CREATE TABLE IF NOT EXISTS users (
     created_at      TIMESTAMPTZ NOT NULL DEFAULT now(),
     updated_at      TIMESTAMPTZ NOT NULL DEFAULT now()
 );
-CREATE INDEX idx_users_mobile ON users(mobile);
-CREATE INDEX idx_users_agency ON users(agency_id);
-CREATE INDEX idx_users_country ON users(country_code);
+CREATE INDEX IF NOT EXISTS idx_users_mobile ON users(mobile);
+CREATE INDEX IF NOT EXISTS idx_users_agency ON users(agency_id);
+CREATE INDEX IF NOT EXISTS idx_users_country ON users(country_code);
 
 CREATE TABLE IF NOT EXISTS follows (
     follower_id     TEXT NOT NULL REFERENCES users(user_id) ON DELETE CASCADE,
@@ -66,7 +66,7 @@ CREATE TABLE IF NOT EXISTS otp_codes (
     resend_cooldown_until TIMESTAMPTZ,
     created_at      TIMESTAMPTZ NOT NULL DEFAULT now()
 );
-CREATE INDEX idx_otp_mobile ON otp_codes(mobile);
+CREATE INDEX IF NOT EXISTS idx_otp_mobile ON otp_codes(mobile);
 
 -- ---------- Rooms ----------
 CREATE TABLE IF NOT EXISTS rooms (
@@ -81,7 +81,7 @@ CREATE TABLE IF NOT EXISTS rooms (
     created_at      TIMESTAMPTZ NOT NULL DEFAULT now(),
     updated_at      TIMESTAMPTZ NOT NULL DEFAULT now()
 );
-CREATE INDEX idx_rooms_owner ON rooms(owner_user_id);
+CREATE INDEX IF NOT EXISTS idx_rooms_owner ON rooms(owner_user_id);
 
 CREATE TABLE IF NOT EXISTS room_members (
     room_id         TEXT NOT NULL REFERENCES rooms(room_id) ON DELETE CASCADE,
@@ -123,8 +123,8 @@ CREATE TABLE IF NOT EXISTS gift_transactions (
     receiver_txn_id TEXT,    -- FK (by convention, not FK constraint) into module4_wallet_ledger.txn_id
     created_at      TIMESTAMPTZ NOT NULL DEFAULT now()
 );
-CREATE INDEX idx_gift_txn_sender ON gift_transactions(sender_user_id, created_at DESC);
-CREATE INDEX idx_gift_txn_receiver ON gift_transactions(receiver_user_id, created_at DESC);
+CREATE INDEX IF NOT EXISTS idx_gift_txn_sender ON gift_transactions(sender_user_id, created_at DESC);
+CREATE INDEX IF NOT EXISTS idx_gift_txn_receiver ON gift_transactions(receiver_user_id, created_at DESC);
 
 -- ---------- Admin / RBAC ----------
 CREATE TABLE IF NOT EXISTS admin_accounts (
@@ -152,7 +152,7 @@ CREATE TABLE IF NOT EXISTS bans (
     expires_at      TIMESTAMPTZ,
     created_at      TIMESTAMPTZ NOT NULL DEFAULT now()
 );
-CREATE INDEX idx_bans_user ON bans(user_id);
+CREATE INDEX IF NOT EXISTS idx_bans_user ON bans(user_id);
 
 -- ---------- Legacy JSON-store backstop (perf/dbPersistence.js, pre-existing) ----------
 DO $$
