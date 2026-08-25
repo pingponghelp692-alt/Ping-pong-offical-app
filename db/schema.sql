@@ -12,7 +12,7 @@
 CREATE EXTENSION IF NOT EXISTS "pgcrypto";
 
 -- ---------- Reference data ----------
-CREATE TABLE countries (
+CREATE TABLE IF NOT EXISTS countries (
     code            TEXT PRIMARY KEY,
     name            TEXT NOT NULL,
     created_at      TIMESTAMPTZ NOT NULL DEFAULT now()
